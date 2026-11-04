@@ -32,3 +32,6 @@ storybook-static
 
 # tests
 /coverage/
+
+# copied from src/assets/locales by rollup-plugin-copy
+/public/locales/
