@@ -18,7 +18,8 @@ const apiClient = axios.create({
 // Request interceptor: the token from the login page (Zustand) wins over the one from .env
 apiClient.interceptors.request.use((config) => {
 	const envToken = import.meta.env.VITE_API_AUTH_TOKEN;
-	const token = useAuthStore.getState().token ?? (envToken ? `Bearer ${envToken}` : null);
+	const token =
+		useAuthStore.getState().token ?? (envToken ? `Bearer ${envToken}` : null);
 	if (token) {
 		config.headers.Authorization = token;
 	}
@@ -38,7 +39,9 @@ apiClient.interceptors.response.use(
 			useAuthStore.getState().expireSession();
 		}
 
-		const message = body?.errorMessage ?? (status ? error.message : "The API is not reachable. Is the backend running?");
+		const message =
+			body?.errorMessage ??
+			(status ? `Помилка сервера (${status})` : "Сервер недоступний");
 		return Promise.reject(new ApiError(message, status, body));
 	}
 );
