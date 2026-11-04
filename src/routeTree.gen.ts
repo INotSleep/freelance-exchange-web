@@ -8,52 +8,393 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from "./routes/__root";
-import { Route as IndexRouteImport } from "./routes/index";
+import { Route as rootRouteImport } from './routes/__root'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as TasksIndexRouteImport } from './routes/tasks.index'
+import { Route as TaskBidsIndexRouteImport } from './routes/task-bids.index'
+import { Route as SkillsIndexRouteImport } from './routes/skills.index'
+import { Route as ReviewsIndexRouteImport } from './routes/reviews.index'
+import { Route as ProfilesIndexRouteImport } from './routes/profiles.index'
+import { Route as TasksNewRouteImport } from './routes/tasks.new'
+import { Route as TasksIdRouteImport } from './routes/tasks.$id'
+import { Route as TaskBidsNewRouteImport } from './routes/task-bids.new'
+import { Route as SkillsNewRouteImport } from './routes/skills.new'
+import { Route as SkillsNameRouteImport } from './routes/skills.$name'
+import { Route as ReviewsNewRouteImport } from './routes/reviews.new'
+import { Route as ReviewsIdRouteImport } from './routes/reviews.$id'
+import { Route as ProfilesNewRouteImport } from './routes/profiles.new'
+import { Route as ProfilesLoginRouteImport } from './routes/profiles.$login'
+import { Route as TaskBidsTaskIdExecutorLoginRouteImport } from './routes/task-bids.$taskId.$executorLogin'
 
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
-	id: "/",
-	path: "/",
-	getParentRoute: () => rootRouteImport,
-} as any);
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TasksIndexRoute = TasksIndexRouteImport.update({
+  id: '/tasks/',
+  path: '/tasks/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TaskBidsIndexRoute = TaskBidsIndexRouteImport.update({
+  id: '/task-bids/',
+  path: '/task-bids/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SkillsIndexRoute = SkillsIndexRouteImport.update({
+  id: '/skills/',
+  path: '/skills/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewsIndexRoute = ReviewsIndexRouteImport.update({
+  id: '/reviews/',
+  path: '/reviews/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfilesIndexRoute = ProfilesIndexRouteImport.update({
+  id: '/profiles/',
+  path: '/profiles/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TasksNewRoute = TasksNewRouteImport.update({
+  id: '/tasks/new',
+  path: '/tasks/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TasksIdRoute = TasksIdRouteImport.update({
+  id: '/tasks/$id',
+  path: '/tasks/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TaskBidsNewRoute = TaskBidsNewRouteImport.update({
+  id: '/task-bids/new',
+  path: '/task-bids/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SkillsNewRoute = SkillsNewRouteImport.update({
+  id: '/skills/new',
+  path: '/skills/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SkillsNameRoute = SkillsNameRouteImport.update({
+  id: '/skills/$name',
+  path: '/skills/$name',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewsNewRoute = ReviewsNewRouteImport.update({
+  id: '/reviews/new',
+  path: '/reviews/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewsIdRoute = ReviewsIdRouteImport.update({
+  id: '/reviews/$id',
+  path: '/reviews/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfilesNewRoute = ProfilesNewRouteImport.update({
+  id: '/profiles/new',
+  path: '/profiles/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfilesLoginRoute = ProfilesLoginRouteImport.update({
+  id: '/profiles/$login',
+  path: '/profiles/$login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TaskBidsTaskIdExecutorLoginRoute =
+  TaskBidsTaskIdExecutorLoginRouteImport.update({
+    id: '/task-bids/$taskId/$executorLogin',
+    path: '/task-bids/$taskId/$executorLogin',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
-	"/": typeof IndexRoute;
+  '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/profiles/$login': typeof ProfilesLoginRoute
+  '/profiles/new': typeof ProfilesNewRoute
+  '/reviews/$id': typeof ReviewsIdRoute
+  '/reviews/new': typeof ReviewsNewRoute
+  '/skills/$name': typeof SkillsNameRoute
+  '/skills/new': typeof SkillsNewRoute
+  '/task-bids/new': typeof TaskBidsNewRoute
+  '/tasks/$id': typeof TasksIdRoute
+  '/tasks/new': typeof TasksNewRoute
+  '/profiles/': typeof ProfilesIndexRoute
+  '/reviews/': typeof ReviewsIndexRoute
+  '/skills/': typeof SkillsIndexRoute
+  '/task-bids/': typeof TaskBidsIndexRoute
+  '/tasks/': typeof TasksIndexRoute
+  '/task-bids/$taskId/$executorLogin': typeof TaskBidsTaskIdExecutorLoginRoute
 }
 export interface FileRoutesByTo {
-	"/": typeof IndexRoute;
+  '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/profiles/$login': typeof ProfilesLoginRoute
+  '/profiles/new': typeof ProfilesNewRoute
+  '/reviews/$id': typeof ReviewsIdRoute
+  '/reviews/new': typeof ReviewsNewRoute
+  '/skills/$name': typeof SkillsNameRoute
+  '/skills/new': typeof SkillsNewRoute
+  '/task-bids/new': typeof TaskBidsNewRoute
+  '/tasks/$id': typeof TasksIdRoute
+  '/tasks/new': typeof TasksNewRoute
+  '/profiles': typeof ProfilesIndexRoute
+  '/reviews': typeof ReviewsIndexRoute
+  '/skills': typeof SkillsIndexRoute
+  '/task-bids': typeof TaskBidsIndexRoute
+  '/tasks': typeof TasksIndexRoute
+  '/task-bids/$taskId/$executorLogin': typeof TaskBidsTaskIdExecutorLoginRoute
 }
 export interface FileRoutesById {
-	__root__: typeof rootRouteImport;
-	"/": typeof IndexRoute;
+  __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/profiles/$login': typeof ProfilesLoginRoute
+  '/profiles/new': typeof ProfilesNewRoute
+  '/reviews/$id': typeof ReviewsIdRoute
+  '/reviews/new': typeof ReviewsNewRoute
+  '/skills/$name': typeof SkillsNameRoute
+  '/skills/new': typeof SkillsNewRoute
+  '/task-bids/new': typeof TaskBidsNewRoute
+  '/tasks/$id': typeof TasksIdRoute
+  '/tasks/new': typeof TasksNewRoute
+  '/profiles/': typeof ProfilesIndexRoute
+  '/reviews/': typeof ReviewsIndexRoute
+  '/skills/': typeof SkillsIndexRoute
+  '/task-bids/': typeof TaskBidsIndexRoute
+  '/tasks/': typeof TasksIndexRoute
+  '/task-bids/$taskId/$executorLogin': typeof TaskBidsTaskIdExecutorLoginRoute
 }
 export interface FileRouteTypes {
-	fileRoutesByFullPath: FileRoutesByFullPath;
-	fullPaths: "/";
-	fileRoutesByTo: FileRoutesByTo;
-	to: "/";
-	id: "__root__" | "/";
-	fileRoutesById: FileRoutesById;
+  fileRoutesByFullPath: FileRoutesByFullPath
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/profiles/$login'
+    | '/profiles/new'
+    | '/reviews/$id'
+    | '/reviews/new'
+    | '/skills/$name'
+    | '/skills/new'
+    | '/task-bids/new'
+    | '/tasks/$id'
+    | '/tasks/new'
+    | '/profiles/'
+    | '/reviews/'
+    | '/skills/'
+    | '/task-bids/'
+    | '/tasks/'
+    | '/task-bids/$taskId/$executorLogin'
+  fileRoutesByTo: FileRoutesByTo
+  to:
+    | '/'
+    | '/login'
+    | '/profiles/$login'
+    | '/profiles/new'
+    | '/reviews/$id'
+    | '/reviews/new'
+    | '/skills/$name'
+    | '/skills/new'
+    | '/task-bids/new'
+    | '/tasks/$id'
+    | '/tasks/new'
+    | '/profiles'
+    | '/reviews'
+    | '/skills'
+    | '/task-bids'
+    | '/tasks'
+    | '/task-bids/$taskId/$executorLogin'
+  id:
+    | '__root__'
+    | '/'
+    | '/login'
+    | '/profiles/$login'
+    | '/profiles/new'
+    | '/reviews/$id'
+    | '/reviews/new'
+    | '/skills/$name'
+    | '/skills/new'
+    | '/task-bids/new'
+    | '/tasks/$id'
+    | '/tasks/new'
+    | '/profiles/'
+    | '/reviews/'
+    | '/skills/'
+    | '/task-bids/'
+    | '/tasks/'
+    | '/task-bids/$taskId/$executorLogin'
+  fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-	IndexRoute: typeof IndexRoute;
+  IndexRoute: typeof IndexRoute
+  LoginRoute: typeof LoginRoute
+  ProfilesLoginRoute: typeof ProfilesLoginRoute
+  ProfilesNewRoute: typeof ProfilesNewRoute
+  ReviewsIdRoute: typeof ReviewsIdRoute
+  ReviewsNewRoute: typeof ReviewsNewRoute
+  SkillsNameRoute: typeof SkillsNameRoute
+  SkillsNewRoute: typeof SkillsNewRoute
+  TaskBidsNewRoute: typeof TaskBidsNewRoute
+  TasksIdRoute: typeof TasksIdRoute
+  TasksNewRoute: typeof TasksNewRoute
+  ProfilesIndexRoute: typeof ProfilesIndexRoute
+  ReviewsIndexRoute: typeof ReviewsIndexRoute
+  SkillsIndexRoute: typeof SkillsIndexRoute
+  TaskBidsIndexRoute: typeof TaskBidsIndexRoute
+  TasksIndexRoute: typeof TasksIndexRoute
+  TaskBidsTaskIdExecutorLoginRoute: typeof TaskBidsTaskIdExecutorLoginRoute
 }
 
-declare module "@tanstack/react-router" {
-	interface FileRoutesByPath {
-		"/": {
-			id: "/";
-			path: "/";
-			fullPath: "/";
-			preLoaderRoute: typeof IndexRouteImport;
-			parentRoute: typeof rootRouteImport;
-		};
-	}
+declare module '@tanstack/react-router' {
+  interface FileRoutesByPath {
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tasks/': {
+      id: '/tasks/'
+      path: '/tasks'
+      fullPath: '/tasks/'
+      preLoaderRoute: typeof TasksIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/task-bids/': {
+      id: '/task-bids/'
+      path: '/task-bids'
+      fullPath: '/task-bids/'
+      preLoaderRoute: typeof TaskBidsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/skills/': {
+      id: '/skills/'
+      path: '/skills'
+      fullPath: '/skills/'
+      preLoaderRoute: typeof SkillsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reviews/': {
+      id: '/reviews/'
+      path: '/reviews'
+      fullPath: '/reviews/'
+      preLoaderRoute: typeof ReviewsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profiles/': {
+      id: '/profiles/'
+      path: '/profiles'
+      fullPath: '/profiles/'
+      preLoaderRoute: typeof ProfilesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tasks/new': {
+      id: '/tasks/new'
+      path: '/tasks/new'
+      fullPath: '/tasks/new'
+      preLoaderRoute: typeof TasksNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tasks/$id': {
+      id: '/tasks/$id'
+      path: '/tasks/$id'
+      fullPath: '/tasks/$id'
+      preLoaderRoute: typeof TasksIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/task-bids/new': {
+      id: '/task-bids/new'
+      path: '/task-bids/new'
+      fullPath: '/task-bids/new'
+      preLoaderRoute: typeof TaskBidsNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/skills/new': {
+      id: '/skills/new'
+      path: '/skills/new'
+      fullPath: '/skills/new'
+      preLoaderRoute: typeof SkillsNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/skills/$name': {
+      id: '/skills/$name'
+      path: '/skills/$name'
+      fullPath: '/skills/$name'
+      preLoaderRoute: typeof SkillsNameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reviews/new': {
+      id: '/reviews/new'
+      path: '/reviews/new'
+      fullPath: '/reviews/new'
+      preLoaderRoute: typeof ReviewsNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reviews/$id': {
+      id: '/reviews/$id'
+      path: '/reviews/$id'
+      fullPath: '/reviews/$id'
+      preLoaderRoute: typeof ReviewsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profiles/new': {
+      id: '/profiles/new'
+      path: '/profiles/new'
+      fullPath: '/profiles/new'
+      preLoaderRoute: typeof ProfilesNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profiles/$login': {
+      id: '/profiles/$login'
+      path: '/profiles/$login'
+      fullPath: '/profiles/$login'
+      preLoaderRoute: typeof ProfilesLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/task-bids/$taskId/$executorLogin': {
+      id: '/task-bids/$taskId/$executorLogin'
+      path: '/task-bids/$taskId/$executorLogin'
+      fullPath: '/task-bids/$taskId/$executorLogin'
+      preLoaderRoute: typeof TaskBidsTaskIdExecutorLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+  }
 }
 
 const rootRouteChildren: RootRouteChildren = {
-	IndexRoute: IndexRoute,
-};
+  IndexRoute: IndexRoute,
+  LoginRoute: LoginRoute,
+  ProfilesLoginRoute: ProfilesLoginRoute,
+  ProfilesNewRoute: ProfilesNewRoute,
+  ReviewsIdRoute: ReviewsIdRoute,
+  ReviewsNewRoute: ReviewsNewRoute,
+  SkillsNameRoute: SkillsNameRoute,
+  SkillsNewRoute: SkillsNewRoute,
+  TaskBidsNewRoute: TaskBidsNewRoute,
+  TasksIdRoute: TasksIdRoute,
+  TasksNewRoute: TasksNewRoute,
+  ProfilesIndexRoute: ProfilesIndexRoute,
+  ReviewsIndexRoute: ReviewsIndexRoute,
+  SkillsIndexRoute: SkillsIndexRoute,
+  TaskBidsIndexRoute: TaskBidsIndexRoute,
+  TasksIndexRoute: TasksIndexRoute,
+  TaskBidsTaskIdExecutorLoginRoute: TaskBidsTaskIdExecutorLoginRoute,
+}
 export const routeTree = rootRouteImport
-	._addFileChildren(rootRouteChildren)
-	._addFileTypes<FileRouteTypes>();
+  ._addFileChildren(rootRouteChildren)
+  ._addFileTypes<FileRouteTypes>()
