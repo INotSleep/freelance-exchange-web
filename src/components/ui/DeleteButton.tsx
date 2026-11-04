@@ -1,31 +1,31 @@
 import type { FunctionComponent } from "@/common/types";
+import { usePendingDeletes } from "@/store/pendingDeletes";
+import { useRowKey } from "./rowKey";
 import { buttonDanger } from "./styles";
 
 type DeleteButtonProps = {
+	// what is deleted, in the accusative: "задачу «...»"
 	label: string;
-	isPending: boolean;
-	onDelete: () => void;
+	onDelete: () => Promise<unknown>;
 };
 
+// No confirmation dialog: the row disappears at once and the toast offers undo
 export const DeleteButton = ({
 	label,
-	isPending,
 	onDelete,
 }: DeleteButtonProps): FunctionComponent => {
-	const onClick = (): void => {
-		if (window.confirm(`Видалити ${label}?`)) {
-			onDelete();
-		}
-	};
+	const rowKey = useRowKey();
+	const schedule = usePendingDeletes((state) => state.schedule);
 
 	return (
 		<button
 			className={buttonDanger}
-			disabled={isPending}
 			type="button"
-			onClick={onClick}
+			onClick={() => {
+				schedule(rowKey, label, onDelete);
+			}}
 		>
-			{isPending ? "Видалення…" : "Видалити"}
+			Видалити
 		</button>
 	);
 };
