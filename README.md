@@ -1,342 +1,485 @@
-# Vite React Boilerplate
+# Лабораторна робота 8–9
 
-![](/public/vite-react-boilerplate.png)
+Зробив веб-клієнт до свого REST API з лабораторних 5 і 6 ([freelance-exchange-api](https://github.com/INotSleep/freelance-exchange-api)). Основа — бойлерплейт [vite-react-boilerplate](https://github.com/RicardoValdovinos/vite-react-boilerplate), який я підготував у лабораторній 7. Предметна область та сама, що в курсовій з баз даних: "Фріланс-біржа".
 
-Everything you need to kick off your next Vite + React web app!
+Інтерфейс покриває всі 5 ресурсів API (профілі, навички, задачі, ставки й відгуки): для кожного є список, створення, редагування і видалення. Є сторінка входу з токеном у Zustand, головна сторінка зі статистикою і e2e-тести на Playwright, які проходять усі форми на справжньому API.
 
-## Table of Contents
+Використав інструменти бойлерплейта за призначенням:
 
-- [Overview](#overview)
-- [Requirements](#requirements)
-- [Getting Started](#getting-started)
-- [Important Note](#important-note)
-- [Testing](#testing)
-- [Preparing for Deployment](#preparing-for-deployment)
-- [DevTools](#devtools)
-- [Installed Packages](#installed-packages)
+| Інструмент          | Для чого                                                                                 |
+| ------------------- | ---------------------------------------------------------------------------------------- |
+| Axios               | один інстанс з `baseURL` з `.env` і двома інтерцепторами (`src/lib/axios.ts`)            |
+| TanStack Query      | усі запити до API: хуки `useTasks`, `useCreateTask` і т. д. у `src/features/*/api.ts`    |
+| TanStack Router     | файлові маршрути в `src/routes`, типізовані `Link` і `useParams`, розбиття коду          |
+| React Hook Form     | усі форми, помилки під полями                                                            |
+| Zod                 | схеми форм у `src/features/*/schema.ts`, правила такі самі, як у валідаторах бекенда     |
+| Zustand             | JWT після входу (`src/store/auth.ts`), зберігається в `localStorage`                     |
+| Tailwind CSS        | вся верстка                                                                              |
+| Playwright          | e2e-тести (`e2e/`)                                                                       |
 
-## Overview
+Працював з Node.js 24, pnpm 12, бекенд крутився локально на `http://localhost:4000/v1`, база PostgreSQL 18.3 на моєму сервері.
 
-Built with type safety, scalability, and developer experience in mind. A batteries included Vite + React template.
+Запуск
 
-- [pnpm](https://pnpm.io) - A strict and efficient alternative to npm with up to 3x faster performance
-- [TypeScript](https://www.typescriptlang.org) - A typed superset of JavaScript designed with large scale applications in mind
-- [ESLint](https://eslint.org) - Static code analysis to help find problems within a codebase
-- [Prettier](https://prettier.io) - An opinionated code formatter
-- [Vite](https://vitejs.dev) - Feature rich and highly optimized frontend tooling with TypeScript support out of the box
-- [React](https://react.dev) - A modern front-end JavaScript library for building user interfaces based on components
-- [Tailwind CSS](https://tailwindcss.com) - A utility-first CSS framework packed with classes to build any web design imaginable
-- [Storybook](https://storybook.js.org) - A frontend workshop for building UI components and pages in isolation
-- [TanStack Router](https://tanstack.com/router/v1) - Fully typesafe, modern and scalable routing for React applications
-- [TanStack Query](https://tanstack.com/query/latest) - Declarative, always-up-to-date auto-managed queries and mutations
-- [TanStack Table](https://tanstack.com/table/v8) - Headless UI for building powerful tables & datagrids
-- [Zustand](https://zustand-demo.pmnd.rs) - An unopinionated, small, fast and scalable bearbones state-management solution
-- [React Hook Form](https://react-hook-form.com) - Performant, flexible and extensible forms with easy-to-use validation
-- [Zod](https://zod.dev) - TypeScript-first schema validation with static type inference
-- [React Testing Library](https://testing-library.com) - A very light-weight, best practice first, solution for testing React components
-- [Vitest](https://vitest.dev) - A blazing fast unit test framework powered by Vite
-- [Playwright](https://playwright.dev) - Enables reliable end-to-end testing for modern web apps
-- [Nivo](https://nivo.rocks) - A rich set of data visualization components, built on top of D3 and React
-- [react-i18next](https://react.i18next.com/) - A powerful internationalization framework for React/React Native based on i18next
-- [Faker](https://fakerjs.dev/) - Generate massive amounts of fake (but realistic) data for testing and development
-- [Dayjs](https://day.js.org/en/) - A minimalist JavaScript library that parses, validates, manipulates, and displays dates and times for modern browsers
-- [Husky](https://github.com/typicode/husky#readme) + [Commitizen](https://github.com/commitizen/cz-cli#readme) + [Commitlint](https://github.com/conventional-changelog/commitlint#readme) - Git hooks and commit linting to ensure use of descriptive and practical commit messages
-- [ts-reset](https://github.com/total-typescript/ts-reset#readme) - Improvements for TypeScripts built-in typings for use in applications
-- [Docker](https://www.docker.com) - Containerization tool for deploying your vite-react-boilerplate app
+Спочатку бекенд, як описано в його [README](https://github.com/INotSleep/freelance-exchange-api#лабораторна-робота-5), і `npm run dev`. Потім клієнт:
 
-A more detailed list of the included packages can be found in the [Installed Packages](#installed-packages) section. Packages not shown above include Devtools, ui helper libraries, and eslint plugins/configs.
-
-## Requirements
-
-- [NodeJS 24+](https://nodejs.org/en)
-- [pnpm](https://pnpm.io) (or equivalent)
-
-If you'd like to use the included Dockerfile then [Docker](https://www.docker.com) is required as well:
-
-## Getting Started
-
-Getting started is a simple as cloning the repository
-
-```
-git clone git@github.com:RicardoValdovinos/vite-react-boilerplate.git
-```
-
-Changing into the new directory
-
-```
-cd vite-react-boilerplate
-```
-
-Removing the .git folder (and any additional files, folders or dependencies you may not need)
-
-```
-rm -rf .git
-```
-
-Installing dependencies
-
-```
+```bash
+git clone https://github.com/INotSleep/freelance-exchange-web.git
+cd freelance-exchange-web
 pnpm install
+pnpm dev
 ```
 
-And running the setup script (initializes git repository and husky and installs playwright)
+Відкривається `http://localhost:5173`. Файл `.env` закомічений, у ньому немає секретів, тільки адреса API:
 
-```
-pnpm run setup
-```
-
-Congrats! You're ready to starting working on that new project!
-
-If you'd rather run the commands above in one go, check out the command below:
-
-```
-git clone git@github.com:RicardoValdovinos/vite-react-boilerplate.git &&\
-cd vite-react-boilerplate &&\
-rm -rf .git &&\
-pnpm install &&\
-pnpm run setup
+```env
+VITE_APP_ENVIRONMENT="development"
+VITE_API_BASE_URL="http://localhost:4000/v1"
 ```
 
-**Note**: This project comes with two git hooks added by [husky](https://typicode.github.io/husky/). A prepare-commit-msg hook to run the [Commitizen](https://github.com/commitizen/cz-cli#readme) cli for those nice commit messages and a commit-msg hook to run [Commitlint](https://commitlint.js.org/#/) on the message itself. Commitlint will ensure the commit message follows the [Conventional Commits specification](https://www.conventionalcommits.org/en/v1.0.0/) (it will if you used commitizen).
+Токен для базового варіанта завдання можна покласти в `.env.local` (він у `.gitignore`), як показано в `.env.example`:
 
-If you wish to remove any hooks, simply delete the corresponding file in the .husky directory.
-
-## Important Note
-
-1. This boilerplate project does not include a demo. At most, a few utilities (types, devtools, initial home page routes) are included. There is no glue to get in your way when trying to modify the template.
-
-2. Due to empty directories not being included in git commits, placeholder README files have been added to these empty directories. These README files contain simple descriptions about how the different directories in the accompanying folder structure may be used. As an example check out the [recommended component organizational structure](src/components/README.md) as well as the [recommended folder structure](src/features/README.md).
-
-3. [Faker](https://fakerjs.dev/) is included to encourage more isolated testing and allow for rapid development of demos and MVPs. However, please make note that, [due to a bug](https://github.com/faker-js/faker/issues/1791), importing Faker from the main package (without a locale) will result in the entire Faker lib being imported causing bundle sizes to increase up to 2+ MB. Instead prefer [localized imports](https://fakerjs.dev/guide/localization.html#individual-localized-packages) as shown below.
-
-   ```
-   // import { faker } from '@faker-js/faker';
-   import { faker } from '@faker-js/faker/locale/en'; // prefer localization when possible
-   ```
-
-   The imported lib will instead be around 600 KB. Nonetheless, Faker should **NOT** be used in production and instead be limited to testing and demos.
-
-4. Starting May 2025, this project and its dependencies are set to be updated once a month or as issues/PR's come in.
-
-## Testing
-
-Unit testing is handled by React Testing Library and Vitest while End-to-End (E2E) Testing is conducted by Playwright.
-
-If you'd like to run all tests, Unit and E2E alike, execute the following command:
-
-```
-pnpm run test
+```env
+VITE_API_AUTH_TOKEN="eyJhbGciOi..."
 ```
 
-### Unit Testing
+Але токен бекенда живе 15 хвилин, тому зручніше увійти через сторінку `/login` (тестовий користувач із сідів бекенда: `admin@admin.com` / `pass1`). Без токена API не віддає навіть списки, тому всі сторінки, крім `/login`, відкриваються тільки після входу.
 
-When running unit test scripts, it is assumed that unit tests will be colocated with the source files. Take a look at the placeholder README file in `src/components` for [an example](src/components/README.md).
+Що зроблено
 
-If you'd like to execute unit tests specifically, the below command will execute vitest:
+Ресурси і маршрути. Для кожного ресурсу три сторінки: список `/<ресурс>`, створення `/<ресурс>/new` і редагування `/<ресурс>/$<ключ>`. Видалення — кнопкою в списку, без вікна підтвердження: рядок зникає одразу, а сповіщення 5 секунд пропонує "Скасувати".
 
+| Розділ  | Ресурси (шлях)                                           | Ключ у маршруті                          |
+| ------- | -------------------------------------------------------- | ---------------------------------------- |
+| Біржа   | задачі `/tasks`, ставки `/task-bids`, відгуки `/reviews` | `$id`, у ставок `$taskId/$executorLogin` |
+| Профілі | профілі `/profiles`, навички `/skills`                   | `$login`, `$name`                        |
+
+Що є на сторінках:
+
+- список: індикатор завантаження, поки йде запит, повідомлення, якщо API не відповів, кількість записів у заголовку, кольорові статуси українською (у запитах значення ENUM лишаються англійськими);
+- форми: поля, які посилаються на інші записи (замовник, виконавець, задача, автор відгуку, навички), — це списки з даними з API, а не ручне введення логіна чи UUID;
+- форма показує помилки Zod до відправки, а якщо запит все одно відхилив сервер (400, 404, 409), — його повідомлення і помилки полів під тими самими полями, бо поля форми названі так само, як поля тіла запиту;
+- у формі редагування ключові поля (логін, задача ставки, автор відгуку) лише для читання: API не дає їх змінювати;
+- на сторінці задачі видно ставки на неї, на сторінці навички — профілі і задачі з нею;
+- профіль створюється з логіном, який вводиться вручну: у бекенді він і є ключем профілю, тому форма перевіряє його тим самим правилом (3–64 символи: латинські літери, цифри, `_ . -`), а при редагуванні він лише для читання;
+- усі ендпоінти API, і читання, і зміни, потребують JWT, тому всі сторінки, крім `/login`, відкриваються тільки після входу: `beforeLoad` кореневого маршруту відправляє на `/login?redirect=...`, а після входу повертає на ту саму сторінку; коли токен прострочений (401), стор очищається і так само відкривається вхід з повідомленням про завершену сесію; сторінка входу без меню, бо до входу переходити нікуди;
+- після створення, збереження чи видалення з'являється сповіщення, помилка відкладеного видалення теж приходить сповіщенням;
+- у формі курсор одразу в першому полі, Enter відправляє форму (з поля опису Ctrl+Enter), а кнопка під час запиту показує спінер;
+- Ctrl+K відкриває швидкий перехід: розділи і дії "Нова задача", "Новий профіль" тощо, стрілки вибирають, Enter відкриває, Esc закриває.
+
+В інтерфейсі тільки назви, значення, стани й помилки: без пояснювальних підзаголовків, адреси API в шапці та панелей Devtools із шаблону.
+
+Структура
+
+```text
+src/
+  lib/
+    axios.ts          інстанс Axios та інтерцептори
+    apiError.ts       клас ApiError: повідомлення, код, помилки полів від бекенда
+    api.ts            getList / getOne / postOne / patchOne / deleteOne, розгортають { message, data }
+    zodRules.ts       спільні правила Zod: тексти, логін, сума, дати, ENUM
+    forms.ts          значення з API -> поля форми, поля форми -> тіло запиту
+    requireAuth.ts    перевірка входу для beforeLoad кореневого маршруту
+  store/
+    auth.ts           Zustand: token, email, sessionExpired
+    toasts.ts         сповіщення
+    pendingDeletes.ts видалення з можливістю скасувати
+  hooks/useServerErrors.ts   помилки валідації з API -> setError у React Hook Form
+  components/
+    layout/           AppLayout з меню, CommandPalette (Ctrl+K), NotFound
+    ui/               ListPage, DataTable, Spinner, ErrorAlert, Badge, DeleteButton, Toaster
+    forms/            TextField, TextAreaField, SelectField, CheckboxGroupField, FormCard
+  features/
+    tasks/            types.ts, api.ts, schema.ts, TaskForm.tsx, pages.tsx
+    taskBids/ ...     і так для кожного з 5 ресурсів
+    auth/             сторінка входу, useLogin, схема
+    dashboard/        головна сторінка
+  routes/             файли маршрутів TanStack Router
+e2e/                  тести Playwright
 ```
-pnpm run test:unit
+
+Конфігурація Axios
+
+Взяв приклад із завдання і доробив. Токен додається в request-інтерцепторі, а не один раз у `defaults`, тому після входу чи виходу новий запит одразу йде з актуальним токеном зі стору. Токен із `.env` залишився запасним варіантом. Response-інтерцептор логує помилку, як у прикладі, і перетворює її на `ApiError` з повідомленням бекенда, щоб компоненти не розбирали `error.response.data` самі.
+
+```ts
+const apiClient = axios.create({
+	baseURL: import.meta.env.VITE_API_BASE_URL,
+	headers: {
+		"Content-Type": "application/json",
+	},
+});
+
+// Request interceptor: the token from the login page (Zustand) wins over the one from .env
+apiClient.interceptors.request.use((config) => {
+	const envToken = import.meta.env.VITE_API_AUTH_TOKEN;
+	const token =
+		useAuthStore.getState().token ?? (envToken ? `Bearer ${envToken}` : null);
+	if (token) {
+		config.headers.Authorization = token;
+	}
+	return config;
+});
+
+// Response interceptor: every error becomes an ApiError with the backend message and field errors
+apiClient.interceptors.response.use(
+	(response) => response,
+	(error: AxiosError<ApiErrorBody>) => {
+		const status = error.response?.status ?? null;
+		const body = error.response?.data;
+		console.error("API Error:", body ?? error.message);
+
+		// 401: the JWT expired (it lives 15 minutes) or is invalid
+		if (status === 401 && useAuthStore.getState().token) {
+			useAuthStore.getState().expireSession();
+		}
+
+		const message =
+			body?.errorMessage ??
+			(status ? `Помилка сервера (${status})` : "Сервер недоступний");
+		return Promise.reject(new ApiError(message, status, body));
+	}
+);
 ```
 
-If instead you are interested in coverage reporting, run:
+API відповідає у форматі `{ message, data }`, тому функції запитів у `src/lib/api.ts` одразу повертають `data`:
 
+```ts
+export const getList = async <T>(url: string): Promise<Array<T>> => {
+	const response = await apiClient.get<ApiResponse<Array<T>>>(url);
+	return response.data.data;
+};
 ```
-pnpm run test:unit:coverage
-```
 
-All unit tests run in watch mode by default. If you'd like to disable watch mode, change the package.json test scripts with the following
+Там само зареєстрував `ApiError` як тип помилки за замовчуванням для TanStack Query, тому `query.error` в усіх компонентах типізований, і тип `meta` мутацій:
 
-before:
-
-```
-"scripts": {
-  	"test:unit": "vitest src/",
-	"test:unit:coverage": "vitest --coverage src/"
+```ts
+declare module "@tanstack/react-query" {
+	interface Register {
+		defaultError: ApiError;
+		mutationMeta: { successMessage?: string };
+	}
 }
 ```
 
-After:
+`MutationCache` в `App.tsx` показує `meta.successMessage` у сповіщенні після успішної мутації, тож хукам не треба викликати сповіщення самим.
 
-```
-"scripts": {
-  	"test:unit": "vitest run src/",
-	"test:unit:coverage": "vitest run --coverage src/"
-}
-```
+Хуки TanStack Query
 
-**Note**: Faker is included to provide mock data. See the [Important Note](#important-note) section for crucial details regarding this package. Specifically, point 3.
+Для кожного ресурсу файл `src/features/<ресурс>/api.ts` з п'ятьма хуками. Ключі запитів зібрані в об'єкт, а мутації після успіху інвалідовують увесь префікс ресурсу (і список, і окремий запис) та переходять на список. Хуки задач (`src/features/tasks/api.ts`):
 
-### End-to-End (E2E) Testing
+```ts
+const RESOURCE = "/tasks";
 
-Running E2E tests use a similar syntax to running unit tests:
+export const taskKeys = {
+	all: ["tasks"] as const,
+	detail: (key: string) => ["tasks", key] as const,
+};
 
-```
-pnpm run test:e2e
-```
+export const useTasks = (): UseQueryResult<Array<Task>, ApiError> =>
+	useQuery({
+		queryKey: taskKeys.all,
+		queryFn: () => getList<Task>(RESOURCE),
+	});
 
-If you wish to see the reports, run:
+export const useTask = (key: string): UseQueryResult<Task, ApiError> =>
+	useQuery({
+		queryKey: taskKeys.detail(key),
+		queryFn: () => getOne<Task>(`${RESOURCE}/${segment(key)}`),
+	});
 
-```
-pnpm run test:e2e:report
-```
+export const useCreateTask = (): UseMutationResult<Task, ApiError, Payload> => {
+	const queryClient = useQueryClient();
+	const navigate = useNavigate();
 
-## Preparing for Deployment
+	return useMutation({
+		meta: { successMessage: "Створено" },
+		mutationFn: (payload: Payload) => postOne<Task>(RESOURCE, payload),
+		onSuccess: async () => {
+			await queryClient.invalidateQueries({ queryKey: taskKeys.all });
+			await navigate({ to: "/tasks" });
+		},
+	});
+};
 
-Instructions are provided for deploying both with and without Docker. Both options still require a platform to host the application.
+export const useUpdateTask = (key: string): UseMutationResult<Task, ApiError, Payload> => {
+	const queryClient = useQueryClient();
+	const navigate = useNavigate();
 
-### Without Docker
+	return useMutation({
+		meta: { successMessage: "Зміни збережено" },
+		mutationFn: (payload: Payload) => patchOne<Task>(`${RESOURCE}/${segment(key)}`, payload),
+		onSuccess: async () => {
+			// the prefix also covers the detail query of this record
+			await queryClient.invalidateQueries({ queryKey: taskKeys.all });
+			await navigate({ to: "/tasks" });
+		},
+	});
+};
 
-Deploying is as easy as running
+export const useDeleteTask = (): UseMutationResult<void, ApiError, string> => {
+	const queryClient = useQueryClient();
 
-```
-pnpm run build
-```
-
-and pointing your web server to the generated `index.html` file found at `dist/index.html`
-
-### With Docker
-
-A Dockerfile with an [NGINX](https://www.nginx.com) base image is also provided for quick and easy deployments. Simply execute the following commands:
-
-1. `pnpm run build`
-2. `docker build . -t <container_name>`
-   - Example: `docker build . -t todo-app`
-3. `docker run  -p <port_number>:80 <container_name>`
-   - Example: `docker run -p 8080:80 todo-app`
-
-### Continuous Integration
-
-Due to the vast array of tools, opinions, requirements and preferences a CI template is not included in this project.
-
-## Devtools
-
-This project includes a set of Devtools. Some are additional package dependencies whereas others come built-in to the packages themselves.
-
-### Devtool dependencies:
-
-- [@tanstack/react-query-devtools](https://tanstack.com/query/v4/docs/react/devtools) - Dedicated dev tools to help visualize the inner workings of React Query
-- [@tanstack/router-devtools](https://tanstack.com/router/v1/docs/devtools) - Dedicated dev tools to help visualize the inner workings of TanStack Router
-- [@tanstack/react-table-devtools](https://www.npmjs.com/package/@tanstack/react-table-devtools) - Dedicated dev tools to help visualize the inner workings of TanStack Table
-- [@hookform/DevTools](https://react-hook-form.com/dev-tools) - React Hook Form Devtools to help debug forms with validation
-
-A set of utility components are provided in `src/components/utils/development-tools/`. These [wrapper components](https://tanstack.com/router/v1/docs/devtools#only-importing-and-using-devtools-in-developmentgit) check whether the application is running in development or production mode and render the component or null respectively. In other words, you can confidently use them during development without having to worry about them showing up for end users in production.
-
-**TanStack Query Devtools** are ready to go out of the box. The development vs. production rendering mechanism is built into the devtools. If you do wish to [render the devtools in production](https://tanstack.com/query/latest/docs/react/devtools) you can freely do so by following the TanStack Query Devtools documentation. The devtools component can be found in `src/App.tsx`.
-
-When running the application in development mode you can find the TanStack Query Devtools icon in the bottom left corner of the page sporting the [React Query Logo](https://img.stackshare.io/service/25599/default_c6db7125f2c663e452ba211df91b2ced3bb7f0ff.png).
-
-**TanStack Router Devtools**, however, utilizes its respective utility component in this project. The initial setup has been taken care of but if you wish to modify or remove the component, have a look in `src/App.tsx`.
-
-The TanStack Router Devtools icon can be found in the bottom right corner of the page denoted by the vertically stacked "TANSTACK ROUTER" logo.
-
-The above components, along with their imports, are commented out to start.
-
-**TanStack Table Devtools** Documentation is, at the time of writing this, non-existent. Having said that, usage is similar to the other TanStack devtools. A utility component restricting the devtools to development builds has been provided. The difference in comparison to the other TanStack devtools is the lack of floating mode. Instead, the Devtools are rendered as a component within the actual TanStack Table you define. An additional caveat being that the DevTools component (built-in and provided utility alike) require a table prop from the `useReactTable()` hook. In other words, if you have multiple tables, each table must have its own Devtools component. Check the simplified code below.
-
-```
-function Table(): FunctionComponent {
-  /* some code */
-
-  const table = useReactTable({
-    data,
-    columns,
-    getCoreRowModel: getCoreRowModel(),
-  });
-
-  return (
-    <>
-      {/* table code */}
-      <TanStackTableDevelopmentTools table={table} />
-    </>
-  )
-}
+	return useMutation({
+		mutationFn: (key: string) => deleteOne(`${RESOURCE}/${segment(key)}`),
+		onSuccess: async () => {
+			await queryClient.invalidateQueries({ queryKey: taskKeys.all });
+		},
+	});
+};
 ```
 
-**React Hook Form DevTools** icon can be recognized in the top right corner of the page by the pink React Hook Form clipboard logo. A utility component has also provided. Like the TanStack Table Devtools component above, a prop must be passed from a specific hook. In this case, it is the control prop from the `useForm()` hook. Similar to TanStack Table, use of React Hook Form DevTools requires the component be added to each unique form. More information can be found in the [React Hook Form DevTools documentation](https://react-hook-form.com/dev-tools).
+Видалення сторінка викликає через `mutateAsync` з `DeleteButton`: кнопка ховає рядок, показує сповіщення з "Скасувати" і відправляє `DELETE` через 5 секунд. Рядок лишається прихованим, поки запит і повторне завантаження списку не завершаться, інакше він на мить з'являвся б знову.
 
-To reiterate, if you wish to restrict the Devtools to development builds use the provided components found at `src/components/utils/development-tools` instead of the built-in components from their respective modules.
+У ставок складений ключ, як у бекенді (`/task-bids/:taskId/:executorProfileLogin`), тому їхні хуки приймають об'єкт `{ taskId, executorLogin }`. Мутації ставок інвалідовують ще й задачі, бо сторінка задачі показує її ставки.
 
-### Built-in Devtools:
+Хуки інших ресурсів використовуються як довідники: форма задачі бере замовників з `useProfiles()`, а навички з `useSkills()`. TanStack Query кешує ці списки, тож при переході між сторінками вони не завантажуються наново.
 
-- Zustand
+Схеми Zod
 
-**Zustand** provides a built-in [devtools middleware](https://github.com/pmndrs/zustand#redux-devtools) for use with [Redux DevTools](https://github.com/reduxjs/redux-devtools#redux-devtools).
+Спільні правила лежать у `src/lib/zodRules.ts`, обмеження в них ті самі, що у валідаторах бекенда з лабораторної 6 і в колонках курсової: довжини рядків, формат логіна, `numeric(12, 2)` для сум, ENUM. Значення полів у формі — це рядки, а в числа і дати їх перетворює схема (`transform`), тому порожнє поле не стає `NaN`:
 
-## Installed Packages
+```ts
+// numeric(12, 2) in the database
+const MONEY = /^\d{1,10}(\.\d{1,2})?$/;
+const MONEY_MESSAGE = "Додатне число, не більше 2 знаків після коми";
 
-A simplified list can be found in the [Overview](#overview) section.
+export const amount = z
+	.string()
+	.trim()
+	.min(1, REQUIRED)
+	.regex(MONEY, MONEY_MESSAGE)
+	.transform(Number)
+	.refine((value) => value > 0, "Має бути більше 0");
 
-### Base
+// <input type="datetime-local"> gives local time without a zone, the API gets an ISO string in UTC
+export const optionalDateTime = z
+	.string()
+	.refine((value) => value === "" || DATE_TIME.test(value), "Вкажіть дату і час")
+	.transform((value) => (value === "" ? "" : toIso(value)));
+```
 
-- [TypeScript](https://www.typescriptlang.org)
-- [Vite](https://vitejs.dev)
-- [React](https://react.dev)
+Схема задачі (`src/features/tasks/schema.ts`). Поля — ті самі, що приймає `validatorCreateTask`, плюс правила між полями в `superRefine`:
 
-### Routing
+```ts
+const taskFields = z.object({
+	customerProfileLogin: rules.reference,
+	title: rules.requiredText(256),
+	budget: rules.amount,
+	deadline: rules.date,
+	status: rules.optionalEnum(TASK_STATUSES),
+	completedAt: rules.optionalDateTime,
+	description: rules.requiredText(4096),
+	skills: rules.skills,
+});
 
-- [TanStack Router](https://tanstack.com/router/v1)
+export const taskFormSchema = (mode: FormMode): typeof taskFields =>
+	taskFields.superRefine((values, context) => {
+		// old tasks of the seed have past deadlines, so the check is only for new ones
+		if (mode === "create" && values.deadline < rules.today()) {
+			context.addIssue({ code: "custom", path: ["deadline"], message: "Дедлайн не може бути в минулому" });
+		}
+		if (values.status === "COMPLETED" && values.completedAt === "") {
+			context.addIssue({ code: "custom", path: ["completedAt"], message: "Для виконаної задачі вкажіть дату завершення" });
+		}
+		if (values.status !== "COMPLETED" && values.completedAt !== "") {
+			context.addIssue({ code: "custom", path: ["completedAt"], message: "Дата завершення потрібна лише для статусу «Виконана»" });
+		}
+	});
 
-### Linting & Formatting
+export type TaskFormValues = z.input<typeof taskFields>;
+export type TaskFormOutput = z.output<typeof taskFields>;
+```
 
-- [ESLint](https://eslint.org)
-  - [typescript-eslint](https://typescript-eslint.io)
-  - [eslint-config-prettier](https://github.com/prettier/eslint-config-prettier#readme)
-  - [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react#readme)
-  - [eslint-plugin-react-hooks](https://www.npmjs.com/package/eslint-plugin-react-hooks)
-  - [eslint-plugin-react-refresh](https://github.com/ArnaudBarre/eslint-plugin-react-refresh)
-  - [eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn#readme)
-  - [eslint-plugin-storybook](https://github.com/storybookjs/eslint-plugin-storybook#readme)
-- [Prettier](https://prettier.io)
+Схема підключається до React Hook Form через `zodResolver`, типи вхідних і вихідних значень беруться зі схеми:
 
-### State Management
+```ts
+const { register, handleSubmit, setError, formState: { errors } } =
+	useForm<TaskFormValues, unknown, TaskFormOutput>({
+		resolver: zodResolver(taskFormSchema(mode)),
+		defaultValues: taskDefaults(initial),
+	});
+```
 
-- [TanStack Query (React Query)](https://tanstack.com/query/latest)
-- [Zustand](https://zustand-demo.pmnd.rs)
+Деякі схеми отримують дані з інших запитів і перевіряють правила біржі ще до відправки:
 
-### UI
+- ставка: замовник не може зробити ставку на власну задачу, ставки приймаються тільки на відкриті задачі, а прийнята чи відхилена ставка потребує дати рішення (`taskBidFormSchema(mode, tasks)`);
+- відгук: автор і отримувач різні, залишити відгук самому собі не можна.
 
-- [Tailwind CSS](https://tailwindcss.com)
-- [HeadlessUI](https://headlessui.com)
-- [heroicons](https://heroicons.com)
-- [TanStack Table](https://tanstack.com/table/v8)
-- [Storybook](https://storybook.js.org)
+Бекенд перевіряє те саме ще раз, форма лише не відправляє запит, який точно не пройде.
 
-### Forms
+Тіло запиту збирає `buildPayload` з `src/lib/forms.ts`. API з лабораторної 6 відповідає 400 на порожні рядки і на невідомі поля, тому порожнє необов'язкове поле при створенні не відправляється, а при редагуванні стає `null`, якщо колонку можна очистити. У PATCH ідуть тільки поля, які дозволяє валідатор редагування:
 
-- [React Hook Form](https://react-hook-form.com)
-- [Zod](https://zod.dev)
+```ts
+export const taskBidPayload = (values: TaskBidFormOutput, mode: FormMode): Payload =>
+	buildPayload(values, mode, {
+		nullable: ["decidedAt"],
+		editable: ["proposalText", "proposedAmount", "status", "decidedAt"],
+	});
+```
 
-### Data Visualization
+Вхід (опціональне завдання)
 
-- [Nivo](https://nivo.rocks)
-  - [Line](https://nivo.rocks/line/)
-  - [Bar](https://nivo.rocks/bar/)
-  - [Pie](https://nivo.rocks/pie/)
+Сторінка `/login` — форма на React Hook Form і Zod. Мутація `useLogin` відправляє `POST /auth/login`, бекенд повертає рядок `Bearer eyJ...`, який зберігається в Zustand. Після входу користувач повертається на сторінку з параметра `redirect` (тільки на шляхи цього застосунку):
 
-### Testing
+```ts
+export const useLogin = (
+	redirect?: string
+): UseMutationResult<string, ApiError, LoginValues> => {
+	const login = useAuthStore((state) => state.login);
+	const navigate = useNavigate();
 
-- [Vitest](https://vitest.dev)
-- [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/)
-- [Playwright](https://playwright.dev)
+	return useMutation({
+		mutationFn: (values: LoginValues) => postOne<string>("/auth/login", values),
+		onSuccess: async (token, values) => {
+			login(token, values.email);
+			await navigate({ href: safeRedirect(redirect) });
+		},
+	});
+};
+```
 
-### Development Tools
+Стор зроблений через `persist`, тому після оновлення сторінки вхід зберігається. Request-інтерцептор читає токен через `useAuthStore.getState()`, бо він працює поза React-компонентами. Якщо API відповів 401, інтерцептор викликає `expireSession()`, а `AppLayout` бачить прапорець і відкриває `/login?redirect=<поточна сторінка>` з повідомленням про завершену сесію.
 
-- [TanStack Query Devtools](https://tanstack.com/query/latest/docs/react/devtools?from=reactQueryV3&original=https%3A%2F%2Ftanstack.com%2Fquery%2Fv3%2Fdocs%2Fdevtools)
-- [TanStack Router Devtools](https://tanstack.com/router/v1/docs/devtools)
-- [TanStack Table Devtools](https://www.npmjs.com/package/@tanstack/react-table-devtools)
-- [React Hook Form Devtools](https://react-hook-form.com/dev-tools)
+Маршрути
 
-### Git
+Файли в `src/routes`, дерево `routeTree.gen.ts` генерує плагін TanStack Router. Для задач:
 
-- [Husky](https://github.com/typicode/husky#readme)
-- [Commitizen](https://github.com/commitizen/cz-cli#readme)
-- [Commitlint](https://github.com/conventional-changelog/commitlint#readme)
+```text
+tasks.index.tsx   /tasks       список
+tasks.new.tsx     /tasks/new   створення
+tasks.$id.tsx     /tasks/$id   редагування
+```
 
-### Other
+Файли маршрутів тонкі: вони тільки зв'язують шлях зі сторінкою з `features`:
 
-- [i18next-browser-languageDetector](https://github.com/i18next/i18next-browser-languageDetector)
-- [i18next](https://www.i18next.com/)
-- [react-i18next](https://react.i18next.com/)
-- [ts-reset](https://github.com/total-typescript/ts-reset#readme)
-- [Faker](https://fakerjs.dev/)
-- [Dayjs](https://day.js.org/en/)
+```ts
+export const Route = createFileRoute("/tasks/$id")({
+	component: TaskEditPage,
+});
+```
+
+А сторінка бере параметр з типізованого `useParams({ from: "/tasks/$id" })`. Якщо помилитися в шляху чи параметрі в `Link`, TypeScript покаже помилку ще до запуску.
+
+Вхід перевіряє кореневий маршрут `__root.tsx`, тому окремі сторінки про нього не знають. Без токена `requireAuth` кидає `redirect` на `/login?redirect=<сторінка>`:
+
+```ts
+export const Route = createRootRoute({
+	// the API answers only with a token, so every page except /login needs it
+	beforeLoad: ({ location }) => {
+		if (location.pathname !== "/login") requireAuth({ location });
+	},
+	component: AppLayout,
+	notFoundComponent: NotFound,
+});
+```
+
+Скріншоти
+
+Головна сторінка: кількість записів і відкриті задачі, усе з API.
+
+![Головна](docs/report/02-home.png)
+
+Список задач під час завантаження. Щоб індикатор встиг потрапити на скріншот, у Playwright затримав відповідь `GET /tasks` на 3 секунди, локально API відповідає за десятки мілісекунд.
+
+![Індикатор завантаження](docs/report/03-tasks-loading.png)
+
+Той самий список після завантаження.
+
+![Список задач](docs/report/04-tasks-list.png)
+
+Список профілів.
+
+![Список профілів](docs/report/11-profiles-list.png)
+
+Форма задачі з помилками Zod після натискання "Створити" з порожніми полями і від'ємним бюджетом. Запит до API не відправлявся.
+
+![Помилки Zod](docs/report/05-task-form-zod.png)
+
+Поля заповнені, але спрацювали правила між полями з `superRefine`: дедлайн у минулому і статус "Виконана" без дати завершення. Поле "Завершено" з'являється тільки для цього статусу, а дедлайн нової задачі за замовчуванням через два тижні.
+
+![Правила superRefine](docs/report/06-task-form-refine.png)
+
+Правило біржі у формі ставки: замовник задачі вибраний виконавцем.
+
+![Ставка на власну задачу](docs/report/07-bid-own-task.png)
+
+Помилка від сервера: навичка `Docker` вже є, API відповів 409, форма показала його повідомлення.
+
+![Помилка API](docs/report/08-api-error.png)
+
+Редагування задачі: поля заповнені даними з `GET /tasks/:id`, нижче ставки на цю задачу.
+
+![Редагування задачі](docs/report/09-task-edit.png)
+
+Видалення навички: рядок уже зник, лічильник зменшився, у сповіщенні кнопка "Скасувати". Запит `DELETE` ще не відправлений.
+
+![Видалення зі скасуванням](docs/report/13-delete-undo.png)
+
+Швидкий перехід по Ctrl+K з фільтром "нов".
+
+![Ctrl+K](docs/report/14-quick-jump.png)
+
+Вкладка Network у DevTools (Edge): вхід, перехід до задач, відкриття задачі і збереження без зміни полів, унизу сповіщення "Зміни збережено". Видно справжні XHR-запити з `api.ts` до `localhost:4000`: `tasks`, `profiles`, `skills`, `GET` і `PATCH` задачі, а перед запитами з токеном — preflight `OPTIONS` (204), бо API на іншому порту.
+
+![Network](docs/report/12-devtools-network.png)
+
+Сторінка входу з помилками Zod. Сюди відправило з `/tasks`, після входу відкриється саме ця сторінка.
+
+![Вхід](docs/report/01-login-validation.png)
+
+Перевірка
+
+```bash
+pnpm lint                 # ESLint бойлерплейта, 0 попереджень
+pnpm build                # tsc + vite build
+npx playwright test       # потрібен запущений бекенд
+```
+
+Lint і збірку на кожен push запускає GitHub Actions (`.github/workflows/ci.yml`). E2E-тести там не запускаються, бо їм потрібні бекенд і база, їх я проганяв локально.
+
+Тестів 12, усі проходять. `e2e/freelance.spec.ts` перевіряє головну, індикатор завантаження, помилки Zod без відправки запиту, створення, зміну і видалення навички (зі скасуванням і без), вхід з поверненням на потрібну сторінку (і список, і форму без входу не видно), Ctrl+K, повідомлення про помилку з API і вихід на `/login` при простроченому токені. `e2e/resources.spec.ts` проходить через інтерфейс усі 5 ресурсів: створює свої записи (навичку, профіль, задачу, ставку і відгук), редагує кожен, перевіряє правила форм і в кінці видаляє все у зворотному порядку, тож база лишається такою, як була.
+
+```text
+Running 14 tests using 1 worker
+  ok 1 [chromium] › e2e\freelance.spec.ts › home page shows numbers from the API
+  ok 2 [chromium] › e2e\freelance.spec.ts › task list shows a loading indicator and then the rows
+  ok 3 [chromium] › e2e\freelance.spec.ts › task form is validated by Zod before the request
+  ok 4 [chromium] › e2e\freelance.spec.ts › create, edit and delete a skill
+  ok 5 [chromium] › e2e\freelance.spec.ts › pages ask to log in and come back
+  ok 6 [chromium] › e2e\freelance.spec.ts › Ctrl+K opens the quick jump
+  ok 7 [chromium] › e2e\freelance.spec.ts › errors of the API are shown in the form
+  ok 8 [chromium] › e2e\freelance.spec.ts › expired token sends the user to the login page
+  ok 9 [chromium] › e2e\resources.spec.ts › skill
+  ok 10 [chromium] › e2e\resources.spec.ts › profile
+  ok 11 [chromium] › e2e\resources.spec.ts › task, bid and review
+  ok 12 [chromium] › e2e\resources.spec.ts › delete everything that was created
+  12 passed
+```
+
+Особливості реалізації і проблеми
+
+1. Маршрути як у прикладі завдання не працювали як треба. Якщо є `products.tsx` і `products.new.tsx`, TanStack Router робить `products.tsx` батьківським макетом для `products.new.tsx`, і на `/products/new` знову показується список, поки в ньому немає `<Outlet />`. Тому список у мене в `tasks.index.tsx`, а `tasks.new.tsx` і `tasks.$id.tsx` — сусідні маршрути без спільного макета.
+2. Токен із `.env` живе 15 хвилин (так налаштований бекенд), після цього всі зміни падають з 401. Через це зробив вхід через сторінку, а токен із `.env` лишив запасним.
+3. Поле `<select>` губило значення при редагуванні: React Hook Form ставить значення за замовчуванням при першому рендері, а варіанти (профілі, навички, задачі) приходять з API пізніше. Тепер форма показує індикатор, поки довідники не завантажені, і рендерить поля вже з усіма варіантами.
+4. Поля з числами. `valueAsNumber` дає `NaN` для порожнього поля, а бекенд відхиляє і порожні рядки, і невідомі поля. Тому в формі всі значення — рядки, Zod перетворює їх у числа і ISO-дати, а `buildPayload` вирішує, що відправити: нічого, значення чи `null`.
+5. У курсовій 18 таблиць, але в API і клієнті лишив ядро біржі: профілі, навички, задачі, ставки й відгуки. Акаунти, фінансові запити, модерація, чати, освіта, портфоліо й верифікація повторювали той самий CRUD і тільки роздували меню, форми й тести.
+6. `datetime-local` не має часового поясу. Схема перетворює значення в ISO-рядок UTC, а при редагуванні дата з API переводиться назад у місцевий час.
+7. Помилки бекенда приходять як `errorsValidation: [{ field: message }]`. Поля форм названі так само, як поля запиту, тому хук `useServerErrors` просто передає їх у `setError`, і серверна помилка з'являється під потрібним полем.
+8. Бекенд часто повторює повідомлення в `errors[]`, через це в повідомленні був той самий текст двічі. Тепер `errorMessage` пропускає повтори.
+9. У Tailwind `read-only:` спрацьовував і на `<select>`, бо він теж підпадає під `:read-only`, і всі списки стали сірими. Ці класи тепер тільки в `<input>` і `<textarea>`.
+10. ESLint бойлерплейта строгий: явні типи результатів функцій, `Array<T>`, сортування пропсів, заборона скорочень (`err`, `e`, `params`). Код написаний під ці правила, `pnpm lint` проходить без попереджень.
+11. Після підключення всіх сторінок Vite попереджав, що бандл більший за 500 кБ. Увімкнув `autoCodeSplitting` у плагіні TanStack Router, і кожен маршрут став окремим чанком.
+12. Для DevTools знадобився браузер з інтерфейсом: Chromium від Playwright у мене не запускався у звичайному режимі, тому скріншот Network знятий в Edge, який відкривав Playwright.
+13. Видалення без вікна підтвердження. `window.confirm` заважає частіше, ніж рятує, тому зробив скасування: `DELETE` відкладений на 5 секунд, а рядок ховається одразу. Тести після цього чекають на відповідь `DELETE`, інакше браузер закривався раніше, ніж запит відправлявся, і в базі лишалися тестові записи.
+14. Шрифт інтерфейсу погано показує довге тире, воно виходить вузьким. У текстах інтерфейсу його немає: порожні значення в таблицях позначені дефісом, а підказки переписані без тире.
+15. У бекенді з лабораторних 5–6 GET-запити були відкриті, тож профілі, задачі й ставки бачив будь-хто. Для цієї роботи закрив їх тим самим `checkJwt`, що й зміни. Без заголовка API відповідає 400, а не 401, бо так зроблено в `checkJwt` бойлерплейта. Інтерцептор скидає сесію тільки на 401, але без токена клієнт до API і не звертається: його раніше зупиняє `beforeLoad`.
+16. Тести ходять у базу на віддаленому сервері, і збереження разом із перезавантаженням списку інколи триває кілька секунд. Стандартних 5 секунд на `expect` не вистачало, тому в `playwright.config.ts` поставив 15.
+
+Бекенд лишився окремим репозиторієм з лабораторних 5–6, цей репозиторій — клієнт до нього.
+
+Лабораторна робота 7
+
+Окремого звіту для неї не було, тому коротко тут. Склонував бойлерплейт, встановив залежності через pnpm, запустив `pnpm dev` і перевірив HMR: змінив текст на головній сторінці, браузер оновив його без перезавантаження і без втрати стану. У свіжій версії бойлерплейта файл `utils.ts` перейменований на `utilities.ts`, а чотири імпорти ще посилалися на старе ім'я, і проєкт не збирався. Виправив їх окремим комітом (`fix: update imports after utils file rename`). Для лабораторної 8–9 додав Axios, аліас імпорту `@/` (у `vite.config.ts` і `tsconfig.json`) і змінні оточення в `src/environment.d.ts`. Опцію `baseUrl` у `tsconfig.json` прибрав, бо TypeScript 6 вважає її застарілою, `paths` працюють і без неї.
+
+Бойлерплейт поширюється за ліцензією MIT, файл `LICENSE` залишив без змін.
