@@ -1,5 +1,6 @@
 import { type UseMutationResult, useMutation } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
+import type { ApiError } from "@/lib/apiError";
 import { postOne } from "@/lib/api";
 import { useAuthStore } from "@/store/auth";
 import type { LoginValues } from "./schema";
@@ -11,7 +12,7 @@ const safeRedirect = (redirect: string | undefined): string =>
 // POST /auth/login returns the token as data: "Bearer eyJ..."
 export const useLogin = (
 	redirect?: string
-): UseMutationResult<string, Error, LoginValues> => {
+): UseMutationResult<string, ApiError, LoginValues> => {
 	const login = useAuthStore((state) => state.login);
 	const navigate = useNavigate();
 
