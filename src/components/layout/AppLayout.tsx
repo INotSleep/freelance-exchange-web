@@ -58,33 +58,35 @@ export const AppLayout = (): FunctionComponent => {
 
 	return (
 		<div className="flex min-h-screen bg-slate-100 text-slate-900">
-			<aside className="sticky top-0 hidden h-screen w-60 shrink-0 overflow-y-auto bg-slate-900 px-3 py-5 md:block">
-				<Link
-					className="mb-6 block rounded-md px-3 text-lg font-semibold text-white focus-visible:outline-2 focus-visible:outline-indigo-400"
-					to="/"
-				>
-					Фріланс-біржа
-				</Link>
-				<nav className="space-y-5">
-					{NAVIGATION.map((section) => (
-						<div key={section.title}>
-							<p className="mb-1 px-3 text-xs font-semibold tracking-wider text-slate-500 uppercase">
-								{section.title}
-							</p>
-							{section.links.map((link) => (
-								<Link
-									key={link.to}
-									activeProps={{ className: navLinkActive }}
-									className={navLink}
-									to={link.to}
-								>
-									{link.label}
-								</Link>
-							))}
-						</div>
-					))}
-				</nav>
-			</aside>
+			<div className="hidden w-60 shrink-0 bg-slate-900 md:block">
+				<aside className="sticky top-0 h-screen overflow-y-auto px-3 py-5">
+					<Link
+						className="mb-6 block rounded-md px-3 text-lg font-semibold text-white focus-visible:outline-2 focus-visible:outline-indigo-400"
+						to="/"
+					>
+						Фріланс-біржа
+					</Link>
+					<nav className="space-y-5">
+						{NAVIGATION.map((section) => (
+							<div key={section.title}>
+								<p className="mb-1 px-3 text-xs font-semibold tracking-wider text-slate-500 uppercase">
+									{section.title}
+								</p>
+								{section.links.map((link) => (
+									<Link
+										key={link.to}
+										activeProps={{ className: navLinkActive }}
+										className={navLink}
+										to={link.to}
+									>
+										{link.label}
+									</Link>
+								))}
+							</div>
+						))}
+					</nav>
+				</aside>
+			</div>
 			<div className="flex min-w-0 flex-1 flex-col">
 				<header className="flex items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 py-3 sm:px-6">
 					<Link className="font-semibold whitespace-nowrap md:hidden" to="/">

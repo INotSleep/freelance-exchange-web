@@ -6,4 +6,7 @@ export const buttonSecondary = `inline-flex items-center justify-center gap-2 ro
 export const buttonDanger = `inline-flex items-center justify-center gap-2 rounded-md border border-red-200 bg-white px-3 py-1.5 text-sm font-medium text-red-600 transition-colors hover:bg-red-50 active:bg-red-100 ${focusRing} disabled:cursor-not-allowed disabled:opacity-60`;
 export const linkAction = `rounded-sm font-medium text-indigo-600 transition-colors hover:text-indigo-500 active:text-indigo-700 ${focusRing}`;
 export const inputBase =
-	"block w-full rounded-md border bg-white px-3 py-2 text-sm text-slate-900 shadow-sm transition-colors hover:border-slate-400 focus:outline-none focus:ring-2 read-only:bg-slate-100 read-only:text-slate-500";
+	"block w-full rounded-md border bg-white px-3 py-2 text-sm text-slate-900 shadow-sm transition-colors hover:border-slate-400 focus:outline-none focus:ring-2";
+// a select also matches :read-only, so these classes are only for <input> and <textarea>
+export const readOnlyInput =
+	"read-only:bg-slate-100 read-only:text-slate-500 read-only:hover:border-slate-300";

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { UseFormRegisterReturn } from "react-hook-form";
 import type { FunctionComponent } from "@/common/types";
-import { inputBase } from "@/components/ui/styles";
+import { inputBase, readOnlyInput } from "@/components/ui/styles";
 import type { Option } from "@/lib/forms";
 
 type FieldProps = {
@@ -87,7 +87,7 @@ export const TextField = ({
 	>
 		<input
 			aria-invalid={Boolean(error)}
-			className={inputClass(error)}
+			className={`${inputClass(error)} ${readOnlyInput}`}
 			id={registration.name}
 			placeholder={placeholder}
 			readOnly={readOnly}
@@ -117,7 +117,7 @@ export const TextAreaField = ({
 	>
 		<textarea
 			aria-invalid={Boolean(error)}
-			className={inputClass(error)}
+			className={`${inputClass(error)} ${readOnlyInput}`}
 			id={registration.name}
 			placeholder={placeholder}
 			readOnly={readOnly}
