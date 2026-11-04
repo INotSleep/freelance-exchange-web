@@ -5,8 +5,10 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
-	readonly VITE_APP_TITLE: string;
-	// more env variables...
+	readonly VITE_APP_ENVIRONMENT: string;
+	readonly VITE_API_BASE_URL: string;
+	// Optional fallback token for the basic task; the login page stores a fresh one in Zustand.
+	readonly VITE_API_AUTH_TOKEN?: string;
 }
 
 interface ImportMeta {
