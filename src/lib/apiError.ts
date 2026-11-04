@@ -30,7 +30,9 @@ export class ApiError extends Error {
 
 export const errorMessage = (error: unknown): string => {
 	if (error instanceof ApiError) {
-		return [error.message, ...error.details].join(" ");
+		// CustomError of the API often repeats the message in errors[]
+		const details = error.details.filter((detail) => detail !== error.message);
+		return [error.message, ...details].join(" ");
 	}
 	return error instanceof Error ? error.message : "Невідома помилка";
 };

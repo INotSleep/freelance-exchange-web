@@ -26,7 +26,7 @@ export const reference = z.string().min(1, "Оберіть значення");
 
 // numeric(12, 2) in the database
 const MONEY = /^\d{1,10}(\.\d{1,2})?$/;
-const MONEY_MESSAGE = "Число, не більше 2 знаків після коми";
+const MONEY_MESSAGE = "Додатне число, не більше 2 знаків після коми";
 
 export const amount = z
 	.string()
