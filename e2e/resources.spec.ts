@@ -1,3 +1,4 @@
+/// <reference types="node" />
 import { type Locator, type Page, expect, test } from "@playwright/test";
 
 // Goes through the forms of all 5 resources against the real API:

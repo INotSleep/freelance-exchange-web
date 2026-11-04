@@ -1,3 +1,4 @@
+/// <reference types="node" />
 import { type Page, expect, test } from "@playwright/test";
 
 // test user from the seed of the API (src/orm/seeds/1590519635401-SeedUsers.ts)
