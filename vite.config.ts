@@ -11,7 +11,8 @@ export default defineConfig({
 	plugins: [
 		react(),
 		tailwindcss(),
-		tanstackRouter(),
+		// every route file becomes its own chunk, loaded on navigation
+		tanstackRouter({ target: "react", autoCodeSplitting: true }),
 		copy({
 			targets: [
 				{
