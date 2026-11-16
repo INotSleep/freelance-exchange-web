@@ -9,10 +9,11 @@ import tailwindcss from "@tailwindcss/vite";
 // https://vitejs.dev/config/
 export default defineConfig({
 	plugins: [
+		// every route file becomes its own chunk, loaded on navigation;
+		// the router plugin has to run before the react one
+		tanstackRouter({ target: "react", autoCodeSplitting: true }),
 		react(),
 		tailwindcss(),
-		// every route file becomes its own chunk, loaded on navigation
-		tanstackRouter({ target: "react", autoCodeSplitting: true }),
 		copy({
 			targets: [
 				{
